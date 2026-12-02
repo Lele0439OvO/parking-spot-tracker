@@ -48,7 +48,7 @@ export default function AddScreen({ navigation }) {
     <ScrollView contentContainerStyle={styles.container}>
       <TextInput
         style={styles.input}
-        placeholder="Optional note (e.g., Level 2, Pillar B4)"
+        placeholder="Optional note"
         value={note}
         onChangeText={setNote}
       />
