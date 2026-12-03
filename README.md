@@ -1,63 +1,63 @@
 # Parking Spot Tracker
 
-A lightweight, offline-capable cross-platform mobile application built with **React Native** and **Expo** for the **COMP10013 Dynamic Web Technologies (CW01)** module at the University of the West of Scotland.
+Mobile application built with React Native and Expo for COMP10013 Dynamic Web Technologies (CW01) at UWS.
 
-## Overview
-**Parking Spot Tracker** helps drivers quickly record, manage, and relocate their parked vehicles in unfamiliar cities or large outdoor car parks. It combines local persistent storage, native device hardware APIs, an interactive street map, and one-tap external navigation into a standalone Android APK.
+## About the Project
+This app is used to save and find where a car is parked. Users can save GPS coordinates, take a photo of nearby landmarks, add a short note, and view saved spots on a map. All records are stored locally on the phone so they stay saved after closing the app.
 
-## Core Features
-- **Full CRUD & Persistent Storage (`AsyncStorage`)**: Create new parking records with optional notes and timestamps, view saved history in a card list, update vehicle status (`Parked` -> `Retrieved`), and delete old entries. All data persists after closing and reopening the app.
-- **Geolocation API (`expo-location`)**: Handles runtime foreground location permissions and captures exact GPS latitude and longitude coordinates.
-- **Camera API (`expo-image-picker`)**: Handles runtime camera permissions and launches the native camera to capture landmark photos of the parking spot.
-- **Interactive Map (`components/ParkingMap.js`)**: A reusable `WebView` component embedding Leaflet.js with free Esri street map tiles to display saved parking locations as interactive markers without requiring proprietary billing or API keys.
-- **Turn-by-Turn Navigation (`Linking`)**: Launches the native Google Maps app directly with the stored coordinates for walking directions back to the vehicle.
+## Main Features
+- Save, view, update (Parked / Retrieved), and delete parking records using AsyncStorage.
+- Get current GPS coordinates using expo-location with runtime permission checks.
+- Take landmark photos using the phone camera via expo-image-picker.
+- Show all saved GPS spots as markers on an interactive map (WebView + Leaflet.js + Esri tiles).
+- Open Google Maps directly from a saved record to navigate back to the car.
 
-## Project Structure
+## Project Files
 
     parking-spot-tracker/
-    ├── App.js                   # Root navigation setup (React Navigation Stack)
-    ├── app.json                 # Expo app configuration and custom Android icon
-    ├── eas.json                 # EAS Build configuration for standalone Android APK
-    ├── assets/                  # App icon and static visual assets
+    ├── App.js
+    ├── app.json
+    ├── eas.json
+    ├── assets/
     ├── components/
-    │   └── ParkingMap.js        # Reusable interactive Leaflet/Esri WebView map component
+    │   └── ParkingMap.js
     └── screens/
-        ├── HomeScreen.js        # Map display, parking history list, Update/Delete & Navigation
-        └── AddScreen.js         # Note input, GPS capture, Camera capture & Create logic
+        ├── HomeScreen.js
+        └── AddScreen.js
 
-## Prerequisites & Setup Notes
-- **Node.js** (LTS version) and **npm** installed on your computer.
-- **Expo Go** installed on a physical Android/iOS device (for development preview), or an Android device for installing the standalone `.apk`.
-- Grant **Location** and **Camera** permissions when prompted on the mobile device.
+## Requirements
+- Node.js and npm installed
+- Expo Go app on an Android or iOS device (for testing), or an Android phone to install the APK
+- Location and camera permissions need to be allowed when opening the features for the first time
 
-## Setup & Installation
+## How to Install and Run
 
-### 1. Clone the repository
+1. Clone the repo:
 
     git clone https://github.com/Lele0439OvO/parking-spot-tracker.git
     cd parking-spot-tracker
 
-### 2. Install dependencies
+2. Install packages:
 
     npm install
 
-### 3. Run in development (Expo Go)
+3. Start the project with Expo Go:
 
     npx expo start
 
-Scan the generated QR code using the **Expo Go** app on a physical mobile device.
+Scan the QR code in the terminal using Expo Go on your phone.
 
-### 4. Build standalone Android APK (EAS Build)
+4. Build Android APK (optional, using EAS):
 
     npx eas-cli build -p android --profile preview
 
-## Usage Guide
-1. **Record a Parking Spot**: Tap **Record New Parking Spot** on the home screen, enter an optional note, tap **Get GPS Location** and/or **Take Landmark Photo**, then tap **Save Parking Record**.
-2. **Interactive Map**: All saved GPS records automatically appear as clickable pins on the top map showing the note, timestamp, and status.
-3. **Navigate to Car**: Tap **Navigate** on any saved card to open walking directions in Google Maps.
-4. **Update & Delete**: Tap **Retrieved** to mark the vehicle as collected, or tap **Delete** to remove the entry from both the list and the map.
+## How to Use
+1. Tap "Record New Parking Spot" on the home screen.
+2. Enter a note if needed, tap "1. Get GPS Location" and/or "2. Take Landmark Photo", then tap "3. Save Parking Record".
+3. Saved spots will appear in the list below and as pins on the top map.
+4. Tap "Navigate" to open Google Maps directions, "Retrieved" to update the status, or "Delete" to remove the record.
 
-## Author
-- **Name**: Le Xi
-- **Banner ID**: B01857680
-- **Module**: COMP10013 - Dynamic Web Technologies
+## Student Info
+- Name: Le Xi
+- Banner ID: B01857680
+- Module: COMP10013 Dynamic Web Technologies
