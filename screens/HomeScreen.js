@@ -7,23 +7,19 @@ import ParkingMap from '../components/ParkingMap';
 export default function HomeScreen({ navigation }) {
   const [records, setRecords] = useState([]);
 
-  // Read: 从本地存储读取所有记录
   const loadData = async () => {
     const storedData = await AsyncStorage.getItem('parking_records');
     if (storedData) setRecords(JSON.parse(storedData));
   };
 
-  // 每次回到首页自动刷新数据
   useFocusEffect(useCallback(() => { loadData(); }, []));
 
-  // Delete: 过滤掉指定 ID 的记录
   const deleteRecord = async (id) => {
     const newData = records.filter(item => item.id !== id);
     await AsyncStorage.setItem('parking_records', JSON.stringify(newData));
     setRecords(newData);
   };
 
-  // Update: 把指定 ID 的状态改为已取车
   const updateRecord = async (id) => {
     const newData = records.map(item => {
       if (item.id === id) return { ...item, status: '✅ Retrieved' };
@@ -33,7 +29,6 @@ export default function HomeScreen({ navigation }) {
     setRecords(newData);
   };
 
-  // Extra API: 调用手机原生 Google Maps 导航找车
   const openNavigation = (lat, lng) => {
     const url = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
     Linking.openURL(url);
@@ -41,7 +36,6 @@ export default function HomeScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      {/* 顶部实时交互地图 */}
       <ParkingMap records={records} />
 
       <View style={styles.header}>

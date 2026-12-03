@@ -9,7 +9,6 @@ export default function AddScreen({ navigation }) {
   const [photo, setPhoto] = useState(null);
   const [note, setNote] = useState('');
 
-  // Hardware API 1: GPS 定位
   const getLocation = async () => {
     let { status } = await Location.requestForegroundPermissionsAsync();
     if (status !== 'granted') return Alert.alert('Permission Denied', 'Location permission is required.');
@@ -17,7 +16,6 @@ export default function AddScreen({ navigation }) {
     setLocation(currentLocation.coords);
   };
 
-  // Hardware API 2: 相机拍照
   const takePhoto = async () => {
     let { status } = await ImagePicker.requestCameraPermissionsAsync();
     if (status !== 'granted') return Alert.alert('Permission Denied', 'Camera permission is required.');
@@ -25,7 +23,6 @@ export default function AddScreen({ navigation }) {
     if (!result.canceled) setPhoto(result.assets[0].uri);
   };
 
-  // Create: 保存新记录到本地存储
   const saveRecord = async () => {
     if (!location && !photo) return Alert.alert('Notice', 'Please capture a GPS location or photo first.');
     const newRecord = {
@@ -46,12 +43,13 @@ export default function AddScreen({ navigation }) {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <TextInput
-        style={styles.input}
-        placeholder="Optional note"
-        value={note}
-        onChangeText={setNote}
-      />
+<TextInput
+  style={styles.input}
+  placeholder="Optional note"
+  placeholderTextColor="#666666"
+  value={note}
+  onChangeText={setNote}
+/>
 
       <View style={styles.infoBox}>
         {location ? (
@@ -90,7 +88,7 @@ export default function AddScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   container: { flexGrow: 1, alignItems: 'center', padding: 20, backgroundColor: '#EFEFEF' },
-  input: { width: '100%', backgroundColor: '#FFF', padding: 14, borderRadius: 10, fontSize: 15, marginBottom: 15, elevation: 2 },
+  input: {width: '100%',backgroundColor: '#FFF',color: '#000000',padding: 14,borderRadius: 10,fontSize: 15,marginBottom: 15,elevation: 2,},
   infoBox: { padding: 15, backgroundColor: '#FFF', borderRadius: 10, width: '100%', alignItems: 'center', marginBottom: 15, elevation: 2 },
   text: { fontSize: 15, color: '#666' },
   successText: { fontSize: 15, color: '#4CAF50', fontWeight: 'bold' },

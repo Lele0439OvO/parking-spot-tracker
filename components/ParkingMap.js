@@ -2,14 +2,11 @@ import { View, StyleSheet } from 'react-native';
 import { WebView } from 'react-native-webview';
 
 export default function ParkingMap({ records }) {
-  // 1. 只筛出有经纬度的记录
   const validRecords = records.filter(item => item.location);
 
-  // 2. 地图默认定位到最新一条停车记录；如果还没记录，默认定位在 Paisley
   const centerLat = validRecords.length > 0 ? validRecords[0].location.latitude : 55.8456;
   const centerLng = validRecords.length > 0 ? validRecords[0].location.longitude : -4.4236;
 
-  // 3. 把每条记录整理成地图大头针需要的数据格式
   const markersData = validRecords.map(item => ({
     lat: item.location.latitude,
     lng: item.location.longitude,
@@ -18,7 +15,6 @@ export default function ParkingMap({ records }) {
     status: item.status,
   }));
 
-  // 4. 嵌入开源的 Leaflet 地图（使用免费 OpenStreetMap 数据，无需绑卡/API Key）
   const mapHtml = `
     <!DOCTYPE html>
     <html>
